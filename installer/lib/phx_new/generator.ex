@@ -70,7 +70,8 @@ defmodule Phx.New.Generator do
   def copy_phoenix_templates_to(%Project{} = project, generator) do
     parent_templates = Path.join([@phoenix, "../priv/templates", generator])
     # those are copied before publishing to Hex
-    published_templates = Application.app_dir(:phx_new, "priv/templates/phoenix/#{generator}")
+    published_templates =
+      Application.app_dir(:phx_new, "priv/templates/phoenix_turbo/#{generator}")
 
     source_dir =
       if(File.exists?(parent_templates), do: parent_templates, else: published_templates)

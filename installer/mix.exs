@@ -93,21 +93,23 @@ defmodule Phx.New.MixProject do
 
   defp copy_phoenix_templates(_) do
     for generator <- ["phx.gen.html", "phx.gen.auth"] do
-      File.cp_r!(
-        Path.expand("../priv/templates/#{generator}", __DIR__),
-        Path.expand("./priv/templates/phoenix/#{generator}", __DIR__)
-      )
+      source = Path.expand("../priv/templates/#{generator}", __DIR__)
+      destination = Path.expand("./priv/templates/phoenix_turbo/#{generator}", __DIR__)
+
+      File.rm_rf!(destination)
+      File.mkdir_p!(Path.dirname(destination))
+
+      File.cp_r!(source, destination)
     end
   end
 
   defp copy_phoenix_turbo_rules(_) do
+    source = Path.expand("../packages/phoenix_turbo_rules", __DIR__)
     destination = Path.expand("./priv/packages/phoenix_turbo_rules", __DIR__)
 
+    File.rm_rf!(destination)
     File.mkdir_p!(Path.dirname(destination))
 
-    File.cp_r!(
-      Path.expand("../packages/phoenix_turbo_rules", __DIR__),
-      destination
-    )
+    File.cp_r!(source, destination)
   end
 end
